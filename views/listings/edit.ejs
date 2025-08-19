@@ -1,36 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>edit</title>
-  </head>
-  <body>
-    <h3>edit a listings</h3>
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
-      <input name="listing[title]" value="<%=listing.title %>" type="text" />
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-md-8 offset-2">
+    <h3>Edit your Listing</h3>
+    <form
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          name="listing[title]"
+          value="<%=listing.title %>"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title looks good!</div>
+      </div>
       <br />
-      <textarea name=" listing[description]" <%="listing.description" %>
-></textarea
-      >
-      <br />
-      <input name=" listing[image]" value="<%=listing.image %>" type="text" />
-      <br />
-      <input name="listing[price]" value="<%=listing.price %>" type="number" />
-      <br />
-      <input
-        name="listing[country]"
-        value="<%=listing.country %>"
-        type="text"
-      />
-      <br />
-      <input
-        name="listing[location]"
-        value="<%=listing.location %>"
-        type="text"
-      />
-      <br />
-      <button>edit</button>
+      <div class="mb-3">
+        <label for="description" class="form-label"> description</label>
+        <textarea name="listing[description]" class="form-control" required>
+  <%= listing.description %> </textarea
+        >
+        <div class="invalid-feedback">please enter short description</div>
+      </div>
+
+      <div class="mb-3">
+        original image <br>
+        <img src="<%=originalImageUrl%>" style="max-width: 150px; height: auto;" class="img-thumbnail" />
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">new upload image </label>
+        <input name="listing[image]" type="link" class="form-control" />
+      </div>
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">price</label>
+          <input
+            name="listing[price]"
+            value="<%=listing.price %>"
+            type="number"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">please enter valid price</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">country</label>
+          <input
+            name="listing[country]"
+            value="<%=listing.country %>"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">please enter the country name</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">location</label>
+        <input
+          name="listing[location]"
+          value="<%=listing.location %>"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">please enter valid location</div>
+      </div>
+      <button class="btn btn-dark edit-btn mt-3">edit</button>
     </form>
-  </body>
-</html>
+  </div>
+</div>
